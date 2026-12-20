@@ -7,8 +7,13 @@ const entries = [
 ];
 
 const { nodes, storage: store } = install({
-  fetchImpl: async () => ({ ok: true, json: async () => entries }),
+  fetchImpl: async (url) => ({
+    ok: true,
+    json: async () => (url === "/api/details" ? { name: "Student <A>" } : entries),
+  }),
 });
+const detailLines = ["name", "course"].map((detail) => ({ dataset: { detail }, textContent: "" }));
+document.querySelectorAll = () => detailLines;
 
 const { missingDays } = await import("./public/app.js");
 await new Promise((r) => setTimeout(r, 0));
@@ -104,5 +109,8 @@ let sent = false;
 nodes.get("form").handlers.submit = () => { sent = true; };
 nodes.get("form").handlers.keydown({ key: "Enter", ctrlKey: true, preventDefault() {} });
 assert.ok(sent, "Ctrl+Enter saves the form");
+
+assert.equal(detailLines[0].textContent, "Student <A>", "saved details fill the printed form");
+assert.equal(detailLines[1].textContent, "", "a detail that is not saved stays a blank line");
 
 console.log("logbook self-check passed");

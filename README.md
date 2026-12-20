@@ -138,7 +138,15 @@ keeps rows from splitting across pages. Each period ends with a line for the
 supervisor's signature and date.
 
 The layout follows the UiTM FSKM log book (2025): cover, instructions, a details
-page to fill in by hand, then the entries table.
+page, then the entries table. A detail that is not saved prints as a blank line to
+fill in by hand. Details live in the `details` table of your local database only:
+
+```bash
+sqlite3 log.db "INSERT OR REPLACE INTO details VALUES ('name', 'Your Name')"
+```
+
+With Docker the file is `data/log.db`. The field names are the `data-detail` values
+in `public/index.html`.
 
 ## Your data
 

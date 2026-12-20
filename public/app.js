@@ -449,8 +449,22 @@ $("toast-undo").addEventListener("click", async () => {
   }
 });
 
+const loadDetails = async () => {
+  if (demo) return;
+  try {
+    const res = await fetch("/api/details");
+    if (!res.ok) throw new Error("request failed");
+    const details = await res.json();
+    for (const line of document.querySelectorAll("[data-detail]")) {
+      line.textContent = details[line.dataset.detail] ?? "";
+    }
+  } catch (err) {
+    $("results").textContent = `could not load student details: ${err.message}`;
+  }
+};
+
 resetForm();
-load();
+load().then(loadDetails);
 
 const root = document.documentElement;
 

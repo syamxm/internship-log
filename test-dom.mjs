@@ -25,6 +25,7 @@ export const install = ({ fetchImpl, storage = new Map() } = {}) => {
   globalThis.document = {
     getElementById: (id) => nodes.get(id) ?? nodes.set(id, el()).get(id),
     querySelector: (sel) => nodes.get(sel) ?? nodes.set(sel, el()).get(sel),
+    querySelectorAll: () => [],
     documentElement: el(),
     body: el(),
     handlers: {},

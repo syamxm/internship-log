@@ -22,6 +22,9 @@ db.exec(`
   )
 `);
 
+db.exec("CREATE TABLE IF NOT EXISTS details (field TEXT PRIMARY KEY, value TEXT NOT NULL)");
+
+const listDetails = db.prepare("SELECT field, value FROM details");
 const list = db.prepare("SELECT * FROM entries ORDER BY date DESC, id DESC");
 const insert = db.prepare(
   "INSERT INTO entries (date, title, category, body, tags, remarks) VALUES (:date, :title, :category, :body, :tags, :remarks)"
@@ -64,6 +67,10 @@ const readBody = (req) =>
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const path = url.pathname;
+
+  if (path === "/api/details" && req.method === "GET") {
+    return json(res, 200, Object.fromEntries(listDetails.all().map((d) => [d.field, d.value])));
+  }
 
   if (path.startsWith("/api/entries")) {
     const id = Number(path.split("/")[3]);
