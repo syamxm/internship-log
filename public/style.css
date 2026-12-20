@@ -866,6 +866,8 @@ body:has(.entry-dialog[open]) {
   margin-top: 20px;
 }
 
+.front,
+.book-table .page-gap,
 .book-table tfoot,
 .book-table .sign {
   display: none;
@@ -961,14 +963,8 @@ body.hide-remarks .remark-text {
 
 @page {
   size: A4;
-  margin: 18mm 14mm;
-
-  @bottom-center {
-    content: "page " counter(page) " of " counter(pages);
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8pt;
-    color: #000;
-  }
+  /* No page margin: browsers print the page title and URL there. */
+  margin: 0;
 }
 
 @media print {
@@ -1002,12 +998,111 @@ body.hide-remarks .remark-text {
     display: block !important;
   }
 
+  .book {
+    font-family: "Times New Roman", "Liberation Serif", Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  .front {
+    display: block;
+  }
+
+  .front-page {
+    position: relative;
+    height: 296mm;
+    padding: 26mm 25mm 0;
+    overflow: hidden;
+    break-after: page;
+  }
+
+  .front-page h2 {
+    font-size: 14pt;
+    text-align: center;
+  }
+
+  .front-page h3 {
+    font-size: 12pt;
+    margin-top: 8mm;
+  }
+
+  .front-page p {
+    margin-top: 4mm;
+  }
+
+  .front-page ol {
+    margin: 4mm 0 0 12mm;
+  }
+
+  .front-page li {
+    margin-top: 2mm;
+  }
+
+  .front-cover {
+    padding-top: 75mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .cover-header,
+  .cover-photo {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+
+  .cover-header {
+    top: 0;
+  }
+
+  .cover-photo {
+    bottom: 0;
+    height: 225mm;
+  }
+
+  .front-page .cover-title {
+    position: relative;
+    margin: 0 0 16mm;
+    color: #4f0a55;
+    font: bold 42pt/0.95 Arial, "Liberation Sans", sans-serif;
+    text-align: center;
+  }
+
+  .front-page.front-details p {
+    display: flex;
+    align-items: flex-end;
+    gap: 2mm;
+    min-height: 8mm;
+    margin-top: 2.5mm;
+  }
+
+  .fill {
+    flex: 1;
+    border-bottom: 1pt dotted #000;
+  }
+
+  .front-details h3 {
+    margin-top: 12mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #000;
+  }
+
   .book-table {
-    width: calc(100% - 1pt);
+    width: 190mm;
+    margin: 0 10mm;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 10.5pt;
+    font-size: 12pt;
     color: #000;
+  }
+
+  .book-table .col-date {
+    width: 20%;
+  }
+
+  .book-table .col-work,
+  .book-table .col-remarks {
+    width: 40%;
   }
 
   .book-table thead {
@@ -1031,16 +1126,32 @@ body.hide-remarks .remark-text {
     display: table-footer-group;
   }
 
-  .book-table tfoot td {
+  .book-table .page-gap {
+    display: table-row;
+  }
+
+  .book-table .page-gap td,
+  .book-table tfoot td:first-child {
+    height: 15mm;
     padding: 0;
-    border-width: 0.6pt 0 0;
+    border-width: 0;
+  }
+
+  .book-table tfoot td:first-child {
+    border-top-width: 0.6pt;
   }
 
   .book-table thead th,
   .book-table .period th {
-    font-size: 9.5pt;
+    font-size: 12pt;
     background: transparent;
     color: #000;
+  }
+
+  .book-table thead th {
+    padding: 5mm 2mm;
+    font-weight: 400;
+    text-align: center;
   }
 
   .book-table tr,
@@ -1061,7 +1172,6 @@ body.hide-remarks .remark-text {
 
   .book-table .sign td {
     padding: 5mm 3mm 3mm;
-    font-size: 9.5pt;
   }
 
   .col-work strong {

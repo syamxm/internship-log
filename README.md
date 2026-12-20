@@ -134,8 +134,11 @@ logbook comes out identical whichever one is on.
 Open the logbook view, pick whether the remarks column prints filled or blank,
 then "send to print dialog" and choose Save as PDF. The print stylesheet sets
 A4, drops all screen furniture, repeats the table header on every page, and
-keeps rows from splitting across pages. Each page is numbered ("page 2 of 13"),
-and each period ends with a line for the supervisor's signature and date.
+keeps rows from splitting across pages. Each period ends with a line for the
+supervisor's signature and date.
+
+The layout follows the UiTM FSKM log book (2025): cover, instructions, a details
+page to fill in by hand, then the entries table.
 
 ## Your data
 

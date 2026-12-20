@@ -140,15 +140,73 @@
             <button class="btn" type="button" id="print">send to print dialog</button>
           </div>
           <p class="book-note">
-            Choose "Save as PDF" as the destination. A4, oldest entry first.
+            Choose "Save as PDF" as the destination. A4, with the UiTM cover, instructions
+            and details pages, then every entry, oldest first.
             <span class="book-summary" id="book-summary"></span>
             <span class="book-summary" id="book-remarks"></span>
           </p>
 
+          <div class="front">
+            <div class="front-page front-cover">
+              <img class="cover-header" src="logbook-header.jpg" alt="Universiti Teknologi MARA" />
+              <img class="cover-photo" src="logbook-cover.jpg" alt="" />
+              <p class="cover-title">Faculty of Computer and Mathematical Sciences</p>
+              <p class="cover-title">PRACTICAL TRAINING LOG BOOK</p>
+            </div>
+
+            <div class="front-page">
+              <h2>Instructions</h2>
+              <p>This book is issued to you to provide a history of your training and to act as a weekly record by the work on which you are engaged.</p>
+              <h3>Student's responsibilities for keeping log book up-to-date</h3>
+              <p>Immediately this book is issued to you, you should, in consultation with your Training Officer, complete the details required on the next page.</p>
+              <p>It is your responsibility to make the main entries of the log book and keep it up to date. Entries must be regularly initialed by your Supervisor. You must ensure that:</p>
+              <ol>
+                <li>It is available at your place of work during your training.</li>
+                <li>All entries, except sketches, are made in ink.</li>
+                <li>Entries are made within a week of the work to which they refer.</li>
+                <li>The book is handed to your Training Officer for retention on your return to UiTM and this will later be handed to the Head of School for grading.</li>
+              </ol>
+              <h3>Recording</h3>
+              <p>The log book should contain the following information.</p>
+              <ol>
+                <li>A neat concise description of each of your training location and the work on which you are engaged.</li>
+                <li>Relevant sketches, data and circuit diagrams.</li>
+                <li>References to textbooks, standards and other technical information related to the work being undertaken.</li>
+                <li>Constructive comments on the work being undertaken and your considered opinion as to its value as training.</li>
+              </ol>
+            </div>
+
+            <div class="front-page front-details">
+              <p>1. Student's name:<span class="fill"></span></p>
+              <p>2. Date &amp; Place of Birth:<span class="fill"></span></p>
+              <p>3. UiTM I/C No:<span class="fill"></span></p>
+              <p>4. Course:<span class="fill"></span></p>
+              <p>5. Year:<span class="fill"></span></p>
+              <p>6. Home address:<span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p>7. Address during practical training:<span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p>8. Place of training:<span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p>9. Name of Supervisor in-charge:<span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p>10. Duration of training: From:<span class="fill"></span>to<span class="fill"></span></p>
+              <h3>FOR OFFICE USE ONLY</h3>
+              <p>11. Remarks: (Dean/Course Tutor)</p>
+              <p><span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+              <p><span class="fill"></span></p>
+            </div>
+          </div>
+
           <div class="book-scroll">
             <table class="book-table" id="book-table">
             <caption class="sr-only">Internship logbook, one row per day</caption>
+            <colgroup><col class="col-date" /><col class="col-work" /><col class="col-remarks" /></colgroup>
             <thead>
+              <tr class="page-gap" aria-hidden="true"><td colspan="3"></td></tr>
               <tr>
                 <th scope="col" class="col-date">DATE</th>
                 <th scope="col" class="col-work">EXACT NATURE OF WORK DONE</th>
